@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+
+# Local database and uploaded files
+*.sqlite3
+media/*
+!media/.gitkeep
+
+# Django generated files
+staticfiles/
+
+# Editor and test artifacts
+.vscode/
+.pytest_cache/
+.coverage
