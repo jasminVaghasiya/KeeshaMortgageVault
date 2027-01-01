@@ -1,16 +1,163 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Keesha Mortgage Vault</title>
-    {% load static %}
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
-</head>
-<body>
-    <main class="container">
-        <h1>Welcome to Keesha Mortgage Vault</h1>
-        <p>Your trusted mortgage guidance platform.</p>
-    </main>
-</body>
-</html>
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Keesha Mortgage Vault | Mortgage Guidance{% endblock %}
+
+{% block content %}
+<section class="kv-hero" aria-labelledby="hero-title">
+    <div class="kv-hero__copy">
+        <p class="kv-eyebrow"><span class="kv-status-dot"></span> Mortgage guidance for your next chapter</p>
+        <h1 id="hero-title">Your Property Dreams Start with the Right Mortgage.</h1>
+        <p class="kv-hero__lead">At Keesha Mortgage Vault, we help individuals, families and property investors explore suitable mortgage solutions with expert guidance and a simple application journey.</p>
+        <div class="kv-hero__actions">
+            <a class="kv-button" href="{% url 'mortgages_home' %}">Explore Mortgage Options <span aria-hidden="true">→</span></a>
+            <a class="kv-button kv-button--outline" href="{% url 'consultations_home' %}">Book a Consultation <span aria-hidden="true">↗</span></a>
+        </div>
+    </div>
+
+    <div class="kv-hero__visual">
+        <div class="kv-hero__image-frame">
+            <img class="kv-hero__image" src="{% static 'images/house.jpg' %}" alt="A welcoming contemporary home surrounded by greenery">
+            <span class="kv-image-caption">A place to call your own</span>
+        </div>
+        <div class="kv-image-seal" aria-hidden="true">
+            <span>HOME</span>
+            <span>BEGINS</span>
+            <span>HERE</span>
+        </div>
+    </div>
+</section>
+
+<section class="kv-about section-shell" id="about" aria-labelledby="about-title">
+    <p class="kv-eyebrow">A partner for your next chapter</p>
+    <h2 id="about-title">Your Trusted Partner in <em>Mortgage Guidance</em></h2>
+    <p class="kv-about__tagline">Keesha Mortgage Vault provides clear mortgage guidance for property buyers and investors.</p>
+    <p class="kv-about__description">We help customers understand residential, commercial, buy-to-let and remortgage options, assess affordability, and make informed property decisions. Our team explains the choices and considerations in plain language, then helps you understand possible next steps based on your needs.</p>
+    <a class="kv-button" href="{% url 'mortgages_home' %}">Explore Our Services <span aria-hidden="true">→</span></a>
+</section>
+
+<section class="kv-content-section" id="services" aria-labelledby="services-title">
+    <div class="kv-content-heading">
+        <p class="kv-eyebrow">Mortgage services</p>
+        <h2 id="services-title">Support for Your <em>Property Plans</em></h2>
+        <p>Explore common mortgage needs and speak with an advisor about the options that may suit your circumstances.</p>
+    </div>
+    <div class="kv-content-grid kv-content-grid--four">
+        <article class="kv-content-card" id="residential-mortgage">
+            <span class="kv-content-card__number">01</span>
+            <h3>Residential Mortgage</h3>
+            <p>Financing options for people purchasing a home to live in, from a first home to a move into a new property.</p>
+            <a class="kv-service-card__link" href="{% url 'mortgages_home' %}">Explore options <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="kv-content-card" id="commercial-mortgage">
+            <span class="kv-content-card__number">02</span>
+            <h3>Commercial Mortgage</h3>
+            <p>Mortgage solutions for purchasing business premises and other commercial properties.</p>
+            <a class="kv-service-card__link" href="{% url 'mortgages_home' %}">Explore options <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="kv-content-card" id="buy-to-let-mortgage">
+            <span class="kv-content-card__number">03</span>
+            <h3>Buy-to-Let Mortgage</h3>
+            <p>Financing considerations for people purchasing a property to rent to tenants.</p>
+            <a class="kv-service-card__link" href="{% url 'mortgages_home' %}">Explore options <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="kv-content-card" id="remortgage">
+            <span class="kv-content-card__number">04</span>
+            <h3>Remortgage</h3>
+            <p>Explore replacing or changing an existing mortgage to consider different terms or goals.</p>
+            <a class="kv-service-card__link" href="{% url 'mortgages_home' %}">Explore options <span aria-hidden="true">→</span></a>
+        </article>
+    </div>
+</section>
+
+<section class="kv-content-section" id="property-types" aria-labelledby="property-types-title">
+    <div class="kv-content-heading">
+        <p class="kv-eyebrow">Properties we can discuss</p>
+        <h2 id="property-types-title">Find Mortgage Solutions for Different <em>Property Types</em></h2>
+        <p>Property type, intended use, and your circumstances can affect which financing options are available.</p>
+    </div>
+    <div class="kv-content-grid kv-content-grid--three">
+        <article class="kv-content-card kv-content-card--compact kv-content-card--property">
+            <img class="kv-property-card__image" src="{% static 'images/property/residential-house.jpg' %}" alt="Contemporary detached residential house" width="900" height="600" loading="lazy">
+            <div class="kv-property-card__content"><h3>Residential Houses</h3><p>Homes for individuals and families to live in.</p></div>
+        </article>
+        <article class="kv-content-card kv-content-card--compact kv-content-card--property">
+            <img class="kv-property-card__image" src="{% static 'images/property/apartment-building.jpg' %}" alt="Modern apartment building with balconies" width="900" height="600" loading="lazy">
+            <div class="kv-property-card__content"><h3>Apartments</h3><p>Apartment and flat purchases for residential use or investment.</p></div>
+        </article>
+        <article class="kv-content-card kv-content-card--compact kv-content-card--property">
+            <img class="kv-property-card__image" src="{% static 'images/property/commercial-building.jpg' %}" alt="Commercial office buildings viewed from below" width="900" height="600" loading="lazy">
+            <div class="kv-property-card__content"><h3>Commercial Buildings</h3><p>Business premises and other commercial properties.</p></div>
+        </article>
+        <article class="kv-content-card kv-content-card--compact kv-content-card--property">
+            <img class="kv-property-card__image" src="{% static 'images/property/townhouse.jpg' %}" alt="Bright contemporary townhouse living space" width="900" height="600" loading="lazy">
+            <div class="kv-property-card__content"><h3>Townhouses</h3><p>Attached and multi-level homes for different household needs.</p></div>
+        </article>
+        <article class="kv-content-card kv-content-card--compact kv-content-card--property">
+            <img class="kv-property-card__image" src="{% static 'images/property/villa.jpg' %}" alt="Modern villa with a swimming pool" width="900" height="600" loading="lazy">
+            <div class="kv-property-card__content"><h3>Villas</h3><p>Detached homes and larger residential properties.</p></div>
+        </article>
+        <article class="kv-content-card kv-content-card--compact kv-content-card--property">
+            <img class="kv-property-card__image" src="{% static 'images/property/investment-property.jpg' %}" alt="Model house and keys representing property investment" width="900" height="600" loading="lazy">
+            <div class="kv-property-card__content"><h3>Investment Properties</h3><p>Properties purchased with rental or investment use in mind.</p></div>
+        </article>
+    </div>
+</section>
+
+<section class="kv-content-section" id="how-it-works" aria-labelledby="how-it-works-title">
+    <div class="kv-content-heading">
+        <p class="kv-eyebrow">A clear path forward</p>
+        <h2 id="how-it-works-title">How KMV <em>Works</em></h2>
+    </div>
+    <ol class="kv-process-grid">
+        <li class="kv-content-card"><span class="kv-content-card__number">01</span><h3>Explore Mortgage Options</h3><p>Understand the mortgage products and property financing paths available to explore.</p></li>
+        <li class="kv-content-card"><span class="kv-content-card__number">02</span><h3>Check Your Affordability</h3><p>Consider how income, regular expenses, deposit, and other commitments affect your budget.</p></li>
+        <li class="kv-content-card"><span class="kv-content-card__number">03</span><h3>Speak with an Advisor</h3><p>Discuss your property plans and financial requirements with our team.</p></li>
+        <li class="kv-content-card"><span class="kv-content-card__number">04</span><h3>Move Forward with Guidance</h3><p>Get support understanding possible next steps in your mortgage journey.</p></li>
+    </ol>
+</section>
+
+<section class="kv-affordability" id="affordability" aria-labelledby="affordability-title">
+    <div>
+        <p class="kv-eyebrow">Plan with more confidence</p>
+        <h2 id="affordability-title">Understand Your Mortgage <em>Affordability</em></h2>
+        <p>Before purchasing a property, understand how much you may be able to borrow based on your income, monthly expenses, deposit and other financial commitments.</p>
+    </div>
+    <a class="kv-button" href="{% url 'mortgage_calculator' %}">Calculate My Affordability <span aria-hidden="true">→</span></a>
+</section>
+
+<section class="kv-why-us section-shell" aria-labelledby="why-us-title">
+    <div class="kv-why-us__heading">
+        <p class="kv-eyebrow">Guidance you can feel good about</p>
+        <h2 id="why-us-title">Why Choose <em>KMV?</em></h2>
+    </div>
+    <div class="kv-reason-grid">
+        <article class="kv-reason"><span class="kv-reason__icon" aria-hidden="true">✓</span><div><h3>Personalized mortgage guidance</h3><p>Support shaped around your property goals, questions, and circumstances.</p></div></article>
+        <article class="kv-reason"><span class="kv-reason__icon" aria-hidden="true">✓</span><div><h3>Multiple mortgage options</h3><p>Explore different mortgage paths and understand the features to consider.</p></div></article>
+        <article class="kv-reason"><span class="kv-reason__icon" aria-hidden="true">✓</span><div><h3>Clear affordability information</h3><p>Understand the factors that can affect your borrowing budget.</p></div></article>
+        <article class="kv-reason"><span class="kv-reason__icon" aria-hidden="true">✓</span><div><h3>Professional consultation</h3><p>Talk through your questions with an advisor in a supportive conversation.</p></div></article>
+        <article class="kv-reason"><span class="kv-reason__icon" aria-hidden="true">✓</span><div><h3>Support throughout your journey</h3><p>Get help understanding potential next steps from exploration onward.</p></div></article>
+    </div>
+</section>
+
+<section class="kv-home-cta" aria-labelledby="consultation-title">
+    <p class="kv-eyebrow">Personal guidance starts here</p>
+    <h2 id="consultation-title">Let’s Discuss Your Property Goals.</h2>
+    <p>Every property journey is different. Connect with our team to discuss your mortgage requirements and explore suitable options.</p>
+    <a class="kv-button" href="{% url 'consultations_home' %}">Book Your Consultation <span aria-hidden="true">↗</span></a>
+</section>
+
+<section class="kv-content-section kv-faq-section" id="faqs" aria-labelledby="faq-title">
+    <div class="kv-content-heading">
+        <p class="kv-eyebrow">Helpful answers</p>
+        <h2 id="faq-title">Mortgage <em>FAQs</em></h2>
+    </div>
+    <div class="kv-faq-list">
+        <details><summary>What is a mortgage?</summary><p>A mortgage is a loan used to purchase or refinance property, usually secured against that property. Terms and eligibility depend on the lender and borrower.</p></details>
+        <details><summary>How much deposit do I need?</summary><p>Deposit requirements vary by lender, property, and borrower circumstances. An advisor can help explain what to consider for your situation.</p></details>
+        <details><summary>What is mortgage affordability?</summary><p>Affordability is an assessment of whether mortgage payments may fit your finances, considering factors such as income, expenses, deposit, and existing commitments.</p></details>
+        <details><summary>What documents are required for a mortgage application?</summary><p>Requirements vary, but lenders commonly request identity, income, bank, and property information. Confirm the current list with your lender or advisor.</p></details>
+        <details><summary>What is the difference between a residential and commercial mortgage?</summary><p>Residential mortgages generally relate to homes used for living, while commercial mortgages relate to business premises or commercial property. Eligibility and terms can differ.</p></details>
+    </div>
+</section>
+{% endblock %}

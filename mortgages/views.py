@@ -1,5 +1,8 @@
 from django.shortcuts import render
-from django.http import HttpResponse
 
 def home(request):
-    return HttpResponse("Welcome to Mortgage Services!")
+    return render(request, 'mortgages/home.html')
+
+
+def calculator(request):
+    return render(request, 'mortgages/calculator.html')
